@@ -236,40 +236,28 @@ export function Experience() {
                       </div>
                     </div>
 
-                    {/* Content Grid: 12 Columns on Desktop */}
+                    {/* Content Grid: 12 Columns on Desktop, Logo First on Mobile */}
                     <div className="pl-12 sm:pl-16 lg:pl-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-                      {/* === COLUMN A (Left Column on Desktop) === */}
+                      {/* === LOGO SHOWCASE CARD (Always Top on Mobile; Alternates Left/Right on Desktop) === */}
                       <motion.div
                         initial={{ opacity: 0, x: isEven ? -40 : 40 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, margin: '-60px' }}
                         transition={{ duration: 0.65, delay: 0.1 }}
-                        className={`lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}
+                        className={`lg:col-span-6 order-1 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}
                       >
-                        {isEven ? (
-                          // Render Logo Card on Left
-                          <LogoShowcaseCard job={job} />
-                        ) : (
-                          // Render Text Details on Left
-                          <ExperienceDetailsCard job={job} align="right" />
-                        )}
+                        <LogoShowcaseCard job={job} />
                       </motion.div>
 
-                      {/* === COLUMN B (Right Column on Desktop) === */}
+                      {/* === EXPERIENCE DETAILS (Always Below Logo on Mobile; Alternates Right/Left on Desktop) === */}
                       <motion.div
                         initial={{ opacity: 0, x: isEven ? 40 : -40 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, margin: '-60px' }}
                         transition={{ duration: 0.65, delay: 0.15 }}
-                        className={`lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}
+                        className={`lg:col-span-6 order-2 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}
                       >
-                        {isEven ? (
-                          // Render Text Details on Right
-                          <ExperienceDetailsCard job={job} align="left" />
-                        ) : (
-                          // Render Logo Card on Right
-                          <LogoShowcaseCard job={job} />
-                        )}
+                        <ExperienceDetailsCard job={job} align={isEven ? 'left' : 'right'} />
                       </motion.div>
                     </div>
                   </div>
