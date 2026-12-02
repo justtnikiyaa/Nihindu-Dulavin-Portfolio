@@ -412,7 +412,7 @@ const workExperience = [
     highlights: [
       'Configured, deployed, and maintained laptop workstations, barcode scanners, and thermal receipt printers for multi-branch retail operations.',
       'Managed large-scale stock take workflows using Sphere POS, ensuring seamless synchronization.',
-      'Troubleshooted local hardware, OS, and network connectivity issues, including Azure DB latency/disconnects, TCP/IP configurations, and peripheral setup.',
+      'Troubleshooted local hardware, OS, and network connectivity issues.',
       'Provided day-to-day IT support across branches, resolving software and basic hardware issues on desktops and laptops in a timely manner.',
       'Installed, configured, and maintained computers, printers, and office software to keep systems running smoothly.',
       'Managed software installations, updates, user access permissions, and email configurations for staff.',
@@ -426,11 +426,10 @@ const workExperience = [
     company: 'Road Development Authority (RDA) – Information Systems & Network Management Division',
     period: '20th July 2026 – 04th September 2026',
     description:
-      'Developed internal management systems including a Letter Management System and Web-Based Tax Invoice System, assisted with RDA website maintenance, and supported network, database, and digitalization workshop operations.',
+      'Developed internal management systems including a Letter Management System and Web-Based Tax Invoice System, and supported software development, testing, technical documentation, network, database, and digitalization workshop operations.',
     highlights: [
       'Developed a Letter Management System, including search UI and filters, backend search queries, results listing, detailed view, and integrated file viewer features.',
       'Developed a Web-Based Tax Invoice System.',
-      'Assisted in updating and maintaining the official RDA website.',
       'Provided assistance in the coordination and implementation of RDA Digitalization Workshops.',
       'Supported software development, testing, technical documentation, network management, and database-related tasks assigned by the division.'
     ],
@@ -2543,7 +2542,7 @@ function CVModal({ isOpen, onClose }) {
                 <h3 className="font-heading text-base font-bold text-foreground flex items-center gap-2">
                   Nihindu Dulavin — Curriculum Vitae
                 </h3>
-                <span className="text-xs text-muted-foreground">PDF Document • 4.2 MB</span>
+                <span className="text-xs text-muted-foreground">PDF Document • 65 KB</span>
               </div>
             </div>
 

@@ -26,7 +26,7 @@ export const experienceData = [
     highlights: [
       'Configured, deployed, and maintained laptop workstations, barcode scanners, and thermal receipt printers for multi-branch retail operations.',
       'Managed large-scale stock take workflows using Sphere POS, ensuring seamless synchronization.',
-      'Troubleshooted local hardware, OS, and network connectivity issues, including Azure DB latency/disconnects, TCP/IP configurations, and peripheral setup.',
+      'Troubleshooted local hardware, OS, and network connectivity issues.',
       'Provided day-to-day IT support across branches, resolving software and basic hardware issues on desktops and laptops in a timely manner.',
       'Installed, configured, and maintained computers, printers, and office software to keep systems running smoothly.',
       'Managed software installations, updates, user access permissions, and email configurations for staff.',
@@ -67,14 +67,12 @@ export const experienceData = [
     highlights: [
       'Developed a Letter Management System, including search UI and filters, backend search queries, results listing, detailed view, and integrated file viewer features.',
       'Developed a Web-Based Tax Invoice System.',
-      'Assisted in updating and maintaining the official RDA website.',
       'Provided assistance in the coordination and implementation of RDA Digitalization Workshops.',
       'Supported software development, testing, technical documentation, network management, and database-related tasks assigned by the division.',
     ],
     skills: [
       'Letter Management System',
       'Web-Based Tax Invoice System',
-      'RDA Website Maintenance',
       'Search UI & Filter Architecture',
       'Technical Documentation',
       'Network Management',
