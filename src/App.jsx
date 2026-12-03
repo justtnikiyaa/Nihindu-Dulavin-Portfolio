@@ -7,6 +7,7 @@ import FluidGlassNav from './components/FluidGlassNav'
 import BorderGlow from './components/BorderGlow'
 import MoltenMetal from './components/MoltenMetal'
 import { Experience } from './components/Experience'
+import Snowfall from './components/Snowfall'
 
 export const scrollToTarget = (e, targetId) => {
   if (e && e.preventDefault) e.preventDefault()
@@ -2695,6 +2696,10 @@ function App() {
           background: `radial-gradient(600px at ${mousePos.x}px ${mousePos.y}px, rgba(125, 82, 253, ${theme === 'light' ? 0.09 : 0.07}), transparent 80%)`
         }}
       />
+
+      {/* Seasonal Christmas Snowfall Overlay */}
+      <Snowfall theme={theme} />
+
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <div className="relative z-10">
         <Hero onOpenCv={() => setIsCvOpen(true)} />
