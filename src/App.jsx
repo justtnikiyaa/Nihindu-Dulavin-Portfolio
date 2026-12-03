@@ -8,6 +8,7 @@ import BorderGlow from './components/BorderGlow'
 import MoltenMetal from './components/MoltenMetal'
 import { Experience } from './components/Experience'
 import Snowfall from './components/Snowfall'
+import { Carousel } from './components/Carousel'
 
 export const scrollToTarget = (e, targetId) => {
   if (e && e.preventDefault) e.preventDefault()
@@ -1098,20 +1099,25 @@ function About({ onOpenCv }) {
 }
 
 function ProjectImageGallery({ images, image, title, preview, onOpenLightbox }) {
+  const [carouselApi, setCarouselApi] = useState(null)
   const [currentIndex, setCurrentIndex] = useState(0)
   const imageList = (Array.isArray(images) && images.length > 0)
     ? images
     : (image ? [image] : [])
 
-  const nextSlide = (e) => {
-    e.stopPropagation()
-    setCurrentIndex((prev) => (prev + 1) % imageList.length)
-  }
-
-  const prevSlide = (e) => {
-    e.stopPropagation()
-    setCurrentIndex((prev) => (prev - 1 + imageList.length) % imageList.length)
-  }
+  useEffect(() => {
+    if (!carouselApi) return
+    const handleSelect = () => {
+      setCurrentIndex(carouselApi.selectedScrollSnap())
+    }
+    handleSelect()
+    carouselApi.on('select', handleSelect)
+    carouselApi.on('reInit', handleSelect)
+    return () => {
+      carouselApi.off('select', handleSelect)
+      carouselApi.off('reInit', handleSelect)
+    }
+  }, [carouselApi])
 
   let displayDomain = title
   if (preview) {
@@ -1121,6 +1127,11 @@ function ProjectImageGallery({ images, image, title, preview, onOpenLightbox }) 
     } catch {
       displayDomain = preview
     }
+  }
+
+  const openLightboxAt = (idx) => {
+    if (carouselApi && !carouselApi.clickAllowed()) return
+    if (onOpenLightbox) onOpenLightbox(imageList, idx, title)
   }
 
   return (
@@ -1153,84 +1164,81 @@ function ProjectImageGallery({ images, image, title, preview, onOpenLightbox }) 
         )}
       </div>
 
-      {/* Main Image View */}
+      {/* Main Embla Carousel Preview */}
       <div className="relative aspect-video w-full overflow-hidden bg-black/20">
         {imageList.length > 0 ? (
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={currentIndex}
-              src={imageList[currentIndex]}
-              alt={`${title} screenshot ${currentIndex + 1}`}
-              loading="lazy"
-              decoding="async"
-              initial={{ opacity: 0.4, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0.4, scale: 0.98 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => {
-                e.stopPropagation()
-                if (onOpenLightbox) onOpenLightbox(imageList, currentIndex, title)
-              }}
-              className="h-full w-full object-cover object-top cursor-zoom-in transition-transform duration-500 group-hover:scale-105"
-            />
-          </AnimatePresence>
+          <Carousel.Root
+            setApi={setCarouselApi}
+            opts={{ loop: imageList.length > 1, align: 'start' }}
+            className="h-full w-full"
+          >
+            <Carousel.Content className="h-full cursor-grab active:cursor-grabbing">
+              {imageList.map((src, idx) => (
+                <Carousel.Item key={`${src}-${idx}`} className="h-full w-full">
+                  <div
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      openLightboxAt(idx)
+                    }}
+                    className="relative h-full w-full overflow-hidden"
+                  >
+                    <img
+                      src={src}
+                      alt={`${title} screenshot ${idx + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                      className="h-full w-full object-cover object-top select-none transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </Carousel.Item>
+              ))}
+            </Carousel.Content>
+
+            {/* Circular Untitled-UI Style Prev / Next Triggers & Floating Dot Pill */}
+            {imageList.length > 1 && (
+              <>
+                <Carousel.PrevTrigger
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow-[0_2px_10px_rgba(0,0,0,0.22)] ring-1 ring-black/5 backdrop-blur-md transition-all hover:bg-white hover:text-slate-950 hover:scale-105 active:scale-95"
+                  aria-label="Previous screenshot"
+                >
+                  <FiChevronLeft size={17} />
+                </Carousel.PrevTrigger>
+
+                <Carousel.NextTrigger
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow-[0_2px_10px_rgba(0,0,0,0.22)] ring-1 ring-black/5 backdrop-blur-md transition-all hover:bg-white hover:text-slate-950 hover:scale-105 active:scale-95"
+                  aria-label="Next screenshot"
+                >
+                  <FiChevronRight size={17} />
+                </Carousel.NextTrigger>
+
+                <Carousel.IndicatorGroup
+                  aria-label={`${title} screenshots`}
+                  className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.18)] ring-1 ring-black/5 backdrop-blur-md"
+                >
+                  {({ index }) => (
+                    <Carousel.Indicator
+                      key={index}
+                      index={index}
+                      className={({ isSelected }) =>
+                        `h-2 w-2 rounded-full transition-all duration-200 ${
+                          isSelected
+                            ? 'bg-[#7D52FD] scale-110'
+                            : 'bg-slate-300 hover:bg-slate-400'
+                        }`
+                      }
+                    />
+                  )}
+                </Carousel.IndicatorGroup>
+              </>
+            )}
+          </Carousel.Root>
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-secondary/80 via-card to-primary/10 px-6 text-center">
             <FiLayers className="text-primary/80" size={30} aria-hidden="true" />
             <p className="font-heading text-sm font-semibold text-foreground">{title}</p>
             <p className="text-xs text-muted-foreground">Project screenshots coming soon</p>
           </div>
-        )}
-
-        {imageList.length > 0 && (
-          <div
-            onClick={(e) => {
-              e.stopPropagation()
-              if (onOpenLightbox) onOpenLightbox(imageList, currentIndex, title)
-            }}
-            className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-          >
-            <span className="flex items-center gap-1.5 rounded-full bg-black/80 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md border border-white/20 shadow-xl">
-              <FiMaximize2 size={13} /> Click to Expand Photo
-            </span>
-          </div>
-        )}
-
-        {/* Navigation Arrows (if multiple images) */}
-        {imageList.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={prevSlide}
-              className="absolute left-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white backdrop-blur-md hover:bg-primary transition-all opacity-0 group-hover:opacity-100 z-10"
-              aria-label="Previous photo"
-            >
-              <FiChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={nextSlide}
-              className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white backdrop-blur-md hover:bg-primary transition-all opacity-0 group-hover:opacity-100 z-10"
-              aria-label="Next photo"
-            >
-              <FiChevronRight size={18} />
-            </button>
-
-            {/* Pagination Dots */}
-            <div className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/60 px-2.5 py-1 backdrop-blur-md z-10">
-              {imageList.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    setCurrentIndex(idx)
-                  }}
-                  className={`h-1.5 rounded-full transition-all ${idx === currentIndex ? 'w-4 bg-primary' : 'w-1.5 bg-white/50 hover:bg-white'
-                    }`}
-                />
-              ))}
-            </div>
-          </>
         )}
       </div>
     </div>
