@@ -313,9 +313,15 @@ const projects = [
       'Fluid transitions and responsive flexbox grid layout'
     ],
     tech: ['React', 'CSS', 'JavaScript'],
+    images: [
+      '/images/project-sehera.jpg',
+      '/images/sehera-products.jpg',
+      '/images/sehera-work.jpg',
+      '/images/sehera-contact.jpg'
+    ],
     image: '/images/project-sehera.jpg',
     github: 'https://github.com/justtnikiyaa/Sehera-Promotional-Apparels.git',
-    preview: 'https://sehera-promotional-apparels.netlify.app/',
+    preview: 'https://sehera.netlify.app/',
   },
   {
     title: 'Unigig a freelance marketplace',
