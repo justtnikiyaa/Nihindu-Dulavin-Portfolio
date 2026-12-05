@@ -314,12 +314,12 @@ const projects = [
     ],
     tech: ['React', 'CSS', 'JavaScript'],
     images: [
-      '/images/project-sehera.jpg',
+      '/images/sehera-home.jpg',
       '/images/sehera-products.jpg',
       '/images/sehera-work.jpg',
       '/images/sehera-contact.jpg'
     ],
-    image: '/images/project-sehera.jpg',
+    image: '/images/sehera-home.jpg',
     github: 'https://github.com/justtnikiyaa/Sehera-Promotional-Apparels.git',
     preview: 'https://sehera.netlify.app/',
   },
